@@ -26,15 +26,13 @@
   padding: 1.25rem;
   background: var(--surface);
   border: 1px solid var(--border-soft);
-  border-top: 2px solid var(--primary);
-  border-radius: 10px;
-  transition: border-color 160ms ease, transform 160ms ease;
+  border-radius: 6px;
+  transition: border-color 160ms ease, background-color 160ms ease;
 }
 
 .service:hover {
   border-color: var(--primary-border);
-  border-top-color: var(--primary);
-  transform: translateY(-2px);
+  background: var(--surface-elevated);
 }
 
 .service-icon {
@@ -43,9 +41,9 @@
   height: 2.25rem;
   margin-bottom: 1.1rem;
   place-items: center;
-  color: var(--primary-dark);
+  color: var(--primary);
   background: var(--primary-soft);
-  border-radius: 8px;
+  border-radius: 5px;
 }
 
 .service-icon svg {

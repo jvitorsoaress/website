@@ -5,7 +5,6 @@ interface SpherePoint {
   y: number;
   z: number;
   glyph: string;
-  accent: boolean;
 }
 
 const FRAME_INTERVAL = 1000 / 30;
@@ -85,8 +84,7 @@ export class AsciiGlobeComponent implements AfterViewInit, OnDestroy {
         x: Math.cos(angle) * ringRadius,
         y,
         z: Math.sin(angle) * ringRadius,
-        glyph: glyphs[(index * 7 + Math.floor(index / 9)) % glyphs.length],
-        accent: index % 17 === 0
+        glyph: glyphs[(index * 7 + Math.floor(index / 9)) % glyphs.length]
       };
     });
   }
@@ -160,11 +158,10 @@ export class AsciiGlobeComponent implements AfterViewInit, OnDestroy {
       const perspective = camera / (camera - depth * radius);
       const frontness = depth;
 
-      context.globalAlpha = frontness < -0.12 ? 0.025 : 0.16 + Math.max(0, frontness) * 0.72;
-      context.fillStyle = point.accent ? '#FF6A00' : textColor;
+      context.globalAlpha = frontness < -0.12 ? 0.008 : 0.02 + Math.max(0, frontness) * 0.16;
+      context.fillStyle = textColor;
       context.font = `${Math.max(7, 11 * perspective)}px ui-monospace, SFMono-Regular, Consolas, monospace`;
-      context.shadowColor = point.accent ? 'rgba(255, 106, 0, 0.34)' : 'transparent';
-      context.shadowBlur = point.accent && frontness > 0.15 ? 5 : 0;
+      context.shadowBlur = 0;
       context.fillText(
         point.glyph,
         this.width / 2 + rotatedX * radius * perspective,

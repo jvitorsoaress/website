@@ -10,13 +10,13 @@
   background: var(--body);
   color: var(--text-menu);
   transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
-  padding: 0.75rem 1.25rem;
+  padding: 0.85rem 1.25rem;
   border-bottom: 1px solid var(--border-soft);
 }
 
 .navbar.scrolled {
-  background: var(--body);
-  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+  background: var(--navbar-scroll);
+  box-shadow: var(--navbar-scroll-shadow);
   border-bottom-color: var(--border-soft);
 }
 
@@ -35,7 +35,7 @@
 }
 
 .navbar a:hover {
-  color: var(--primary);
+  color: var(--primary-hover);
 }
 
 .link-active {
@@ -49,10 +49,9 @@
   position: absolute;
   left: 0;
   right: 0;
-  height: 3px;
-  bottom: -8px;
+  height: 2px;
+  bottom: -7px;
   background: var(--primary);
-  border-radius: 2px;
 }
 
 .navbar-collapse {
@@ -132,16 +131,11 @@
 
 .language-switcher button:hover,
 .language-switcher button.active {
-  color: var(--primary-dark);
-}
-
-[data-theme='dark'] .language-switcher button:hover,
-[data-theme='dark'] .language-switcher button.active {
   color: var(--primary);
 }
 
 .theme-toggle:hover {
-  color: var(--primary-dark);
+  color: var(--primary-hover);
   background: var(--primary-soft);
   border-color: var(--primary-border);
 }
@@ -213,9 +207,9 @@
     left: 1rem;
     right: 1rem;
     padding: 0.75rem;
-    background: var(--body);
+    background: var(--surface);
     border: 1px solid var(--border-soft);
-    box-shadow: 0 14px 24px rgba(15, 23, 42, 0.08);
+    box-shadow: var(--shadow-soft);
   }
 
   .navbar-collapse.show {

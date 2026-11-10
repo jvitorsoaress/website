@@ -1,6 +1,6 @@
 .projects-section {
-  --p-orange-soft: color-mix(in srgb, var(--primary) 13%, transparent);
-  --p-grid: color-mix(in srgb, var(--text-menu) 2.5%, transparent);
+  --p-orange-soft: var(--primary-soft);
+  --p-grid: color-mix(in srgb, var(--text-menu) 2%, transparent);
   width: 100%;
   padding: 5.5rem max(1.25rem, calc((100% - 1160px) / 2));
   color: var(--words-color);
@@ -51,7 +51,7 @@
 
 .project-entry-featured {
   padding-top: 0;
-  border-top: 2px solid var(--primary);
+  border-top: 1px solid var(--primary-border);
 }
 
 .project-entry-secondary {
@@ -101,7 +101,7 @@
 
 .project-visual {
   min-width: 0;
-  border-radius: 10px;
+  border-radius: 6px;
 }
 
 .astra-visual {
@@ -122,7 +122,6 @@
   overflow: hidden;
   background: var(--surface);
   border: 1px solid var(--border-soft);
-  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.16);
 }
 
 .astra-toolbar {
@@ -153,7 +152,7 @@
 }
 
 .window-controls i:first-child {
-  background: var(--primary);
+  background: color-mix(in srgb, var(--text-muted) 70%, transparent);
 }
 
 .development-state {
@@ -168,7 +167,7 @@
 .development-state i {
   width: 5px;
   height: 5px;
-  background: var(--primary);
+  background: var(--text-muted);
 }
 
 .astra-workspace {
@@ -201,8 +200,8 @@
   width: 20px;
   height: 20px;
   margin-bottom: 0.35rem;
-  border-color: var(--primary-border);
-  background: var(--p-orange-soft);
+  border-color: var(--border-soft);
+  background: var(--background-secondary);
 }
 
 .rail-item {
@@ -213,7 +212,7 @@
 }
 
 .rail-item-active {
-  background: var(--primary);
+  background: var(--text-secondary);
 }
 
 .rail-divider {
@@ -249,7 +248,7 @@
 .canvas-heading i {
   width: 6px;
   height: 6px;
-  background: var(--primary);
+  background: var(--text-muted);
 }
 
 .canvas-heading span {
@@ -313,7 +312,7 @@
   width: 5px;
   height: 5px;
   border-radius: 50%;
-  background: var(--primary);
+  background: var(--text-muted);
 }
 
 .canvas-footer > span {
@@ -336,7 +335,7 @@
   padding: 1rem;
   border-top: 1px solid var(--border-soft);
   border-bottom: 1px solid var(--border-soft);
-  background: linear-gradient(135deg, color-mix(in srgb, var(--text-menu) 3.5%, transparent), transparent 72%);
+  background: var(--background-secondary);
 }
 
 .flow-stage {
@@ -444,7 +443,7 @@
 .technology-list li {
   padding: 0.35rem 0.55rem;
   border: 1px solid var(--border-soft);
-  border-radius: 3px;
+  border-radius: 4px;
 }
 
 @media (max-width: 991px) {
