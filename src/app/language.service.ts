@@ -184,7 +184,8 @@ export class LanguageService {
   }
 
   private getSavedLanguage(): Language {
-    return localStorage.getItem('language') === 'en' ? 'en' : 'pt-BR';
+    const savedLanguage = localStorage.getItem('language');
+    return savedLanguage === 'pt-BR' || savedLanguage === 'en' ? savedLanguage : 'en';
   }
 
   private applyLanguage(language: Language) {
