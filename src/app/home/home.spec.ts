@@ -29,8 +29,8 @@ describe('Home', () => {
     fixture.detectChanges();
 
     const link: HTMLAnchorElement = fixture.nativeElement.querySelector('.cv-link');
-    expect(new URL(link.href).pathname).toBe('/cv/resume-en.pdf');
-    expect(link.download).toBe('resume-en.pdf');
+    expect(new URL(link.href).pathname).toBe('/cv/Joao_Vitor_Software_Engineer_CV_EN.pdf');
+    expect(link.download).toBe('Joao_Vitor_Software_Engineer_CV_EN.pdf');
     expect(link.textContent).toContain('View CV');
   });
 
@@ -42,8 +42,8 @@ describe('Home', () => {
     fixture.detectChanges();
 
     const link: HTMLAnchorElement = fixture.nativeElement.querySelector('.cv-link');
-    expect(new URL(link.href).pathname).toBe('/cv/curriculo-pt.pdf');
-    expect(link.download).toBe('curriculo-pt.pdf');
+    expect(new URL(link.href).pathname).toBe('/cv/Joao_Vitor_Software_Engineer_CV_PT-BR.pdf');
+    expect(link.download).toBe('Joao_Vitor_Software_Engineer_CV_PT-BR.pdf');
     expect(link.textContent).toContain('Ver currículo');
   });
 });

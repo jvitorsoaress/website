@@ -40,7 +40,11 @@
   display: flex;
   align-items: center;
   gap: 0.85rem;
-  margin-bottom: 2rem;
+  margin-bottom: 3.5rem;
+}
+
+.hero-author-text {
+  position: relative;
 }
 
 .hero-avatar {
@@ -150,11 +154,18 @@
   border-top: 1px solid var(--border-soft);
 }
 
+.hero-author-text .hero-status {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  white-space: nowrap;
+}
+
 .hero-status {
-  display: inline-flex;
+  display: flex;
   align-items: center;
   gap: 0.55rem;
-  margin: 0;
+  margin: 0.35rem 0 0;
   color: var(--text-primary);
   font-family: var(--font-mono);
   font-size: 0.78rem;
@@ -414,7 +425,7 @@
   }
 
   .hero-author {
-    margin-bottom: 1.5rem;
+    margin-bottom: 3rem;
   }
 
   .ctas .btn {

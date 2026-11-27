@@ -8,8 +8,8 @@ import { AsciiGlobeComponent } from '../ascii-globe/ascii-globe';
 import { LatestPosts } from '../blog/latest-posts';
 
 const cvFiles: Record<Language, { href: string; download: string }> = {
-  'pt-BR': { href: 'cv/curriculo-pt.pdf', download: 'curriculo-pt.pdf' },
-  en: { href: 'cv/resume-en.pdf', download: 'resume-en.pdf' }
+  'pt-BR': { href: 'cv/Joao_Vitor_Software_Engineer_CV_PT-BR.pdf', download: 'Joao_Vitor_Software_Engineer_CV_PT-BR.pdf' },
+  en: { href: 'cv/Joao_Vitor_Software_Engineer_CV_EN.pdf', download: 'Joao_Vitor_Software_Engineer_CV_EN.pdf' }
 };
 
 @Component({

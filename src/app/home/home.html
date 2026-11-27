@@ -8,9 +8,10 @@
       <div class="hero-content">
         <div class="hero-author">
           <img src="/profile.png" alt="" class="hero-avatar" width="56" height="56" />
-          <div>
+          <div class="hero-author-text">
             <p class="hero-name">João Vitor Soares</p>
             <p class="hero-role">{{ languageService.t('home.role') }} · {{ languageService.t('home.location') }}</p>
+            <p class="hero-status"><span class="status-dot" aria-hidden="true"></span>{{ languageService.t('home.currently') }}</p>
           </div>
         </div>
 
@@ -32,7 +33,6 @@
         </div>
 
         <div class="hero-footer">
-          <p class="hero-status"><span class="status-dot" aria-hidden="true"></span>{{ languageService.t('home.currently') }}</p>
           <ul class="tech-list" [attr.aria-label]="languageService.t('home.coreTechnologies')">
             <li class="tech-item" *ngFor="let technology of backendTech">{{ technology }}</li>
           </ul>
