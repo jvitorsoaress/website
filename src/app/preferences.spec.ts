@@ -15,14 +15,14 @@ describe('visitor preferences', () => {
     document.documentElement.lang = 'en';
   });
 
-  it('defaults to English and Dark without saved preferences', () => {
+  it('defaults to English and Light without saved preferences', () => {
     const languageService = TestBed.inject(LanguageService);
     const themeService = TestBed.inject(ThemeService);
 
     expect(languageService.language()).toBe('en');
     expect(document.documentElement.lang).toBe('en');
-    expect(themeService.theme()).toBe('dark');
-    expect(document.documentElement.getAttribute('data-theme')).toBe('dark');
+    expect(themeService.theme()).toBe('light');
+    expect(document.documentElement.getAttribute('data-theme')).toBe('light');
   });
 
   it('uses the defaults for invalid saved values without overwriting them', () => {
@@ -33,7 +33,7 @@ describe('visitor preferences', () => {
     const themeService = TestBed.inject(ThemeService);
 
     expect(languageService.language()).toBe('en');
-    expect(themeService.theme()).toBe('dark');
+    expect(themeService.theme()).toBe('light');
     expect(localStorage.getItem('language')).toBe('invalid');
     expect(localStorage.getItem('theme')).toBe('invalid');
   });
@@ -69,8 +69,8 @@ describe('visitor preferences', () => {
     themeService.toggle();
 
     expect(localStorage.getItem('language')).toBe('pt-BR');
-    expect(localStorage.getItem('theme')).toBe('light');
+    expect(localStorage.getItem('theme')).toBe('dark');
     expect(languageService.t('nav.home')).toBe('Início');
-    expect(document.documentElement.getAttribute('data-theme')).toBe('light');
+    expect(document.documentElement.getAttribute('data-theme')).toBe('dark');
   });
 });

@@ -26,7 +26,7 @@ export class ThemeService {
 
   private getSavedTheme(): Theme {
     const savedTheme = localStorage.getItem('theme');
-    return savedTheme === 'light' || savedTheme === 'dark' ? savedTheme : 'dark';
+    return savedTheme === 'light' || savedTheme === 'dark' ? savedTheme : 'light';
   }
 
   private applyTheme(theme: Theme) {

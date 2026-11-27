@@ -1,0 +1,42 @@
+<section class="blog-page" aria-labelledby="blog-title">
+  <header class="blog-masthead">
+    <p class="eyebrow">{{ languageService.t('blog.eyebrow') }}</p>
+    <h1 id="blog-title">{{ languageService.t('blog.title') }}</h1>
+    <p class="blog-intro">{{ languageService.t('blog.intro') }}</p>
+
+    <div class="tag-filter" role="group" [attr.aria-label]="languageService.t('blog.filterByTopic')">
+      <button type="button" class="filter-chip" [class.active]="!activeTag()" [attr.aria-pressed]="!activeTag()" (click)="activeTag.set(null)">
+        {{ languageService.t('blog.allTopics') }}
+      </button>
+      @for (tag of tags; track tag) {
+        <button type="button" class="filter-chip" [class.active]="activeTag() === tag" [attr.aria-pressed]="activeTag() === tag" (click)="toggleTag(tag)">
+          #{{ tag }}
+        </button>
+      }
+    </div>
+  </header>
+
+  <div class="post-index">
+    @for (post of filteredPosts(); track post.slug; let first = $first) {
+      <article class="post-row" [class.post-row-featured]="first && !activeTag()">
+        <div class="post-row-date">
+          <time [attr.datetime]="post.date">{{ date(post) }}</time>
+        </div>
+        <div class="post-row-body">
+          <h2><a [routerLink]="['/blog', post.slug]">{{ content(post).title }}</a></h2>
+          <p>{{ content(post).excerpt }}</p>
+          <div class="post-row-footer">
+            <ul class="tag-list" [attr.aria-label]="languageService.t('blog.topics')">
+              @for (tag of post.tags; track tag) {
+                <li class="tag">{{ tag }}</li>
+              }
+            </ul>
+            <span class="post-meta"><span>{{ minutes(post) }} {{ languageService.t('blog.minRead') }}</span></span>
+          </div>
+        </div>
+      </article>
+    } @empty {
+      <p class="post-empty">{{ languageService.t('blog.empty') }}</p>
+    }
+  </div>
+</section>

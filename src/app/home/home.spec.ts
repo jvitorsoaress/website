@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 
 import { Home } from './home';
 import { LanguageService } from '../language.service';
@@ -9,7 +10,8 @@ describe('Home', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [Home]
+      imports: [Home],
+      providers: [provideRouter([])]
     })
     .compileComponents();
 
@@ -26,7 +28,7 @@ describe('Home', () => {
     TestBed.inject(LanguageService).setLanguage('en');
     fixture.detectChanges();
 
-    const link: HTMLAnchorElement = fixture.nativeElement.querySelector('.btn-outline-primary');
+    const link: HTMLAnchorElement = fixture.nativeElement.querySelector('.cv-link');
     expect(new URL(link.href).pathname).toBe('/cv/resume-en.pdf');
     expect(link.download).toBe('resume-en.pdf');
     expect(link.textContent).toContain('View CV');
@@ -39,7 +41,7 @@ describe('Home', () => {
     languageService.setLanguage('pt-BR');
     fixture.detectChanges();
 
-    const link: HTMLAnchorElement = fixture.nativeElement.querySelector('.btn-outline-primary');
+    const link: HTMLAnchorElement = fixture.nativeElement.querySelector('.cv-link');
     expect(new URL(link.href).pathname).toBe('/cv/curriculo-pt.pdf');
     expect(link.download).toBe('curriculo-pt.pdf');
     expect(link.textContent).toContain('Ver currículo');

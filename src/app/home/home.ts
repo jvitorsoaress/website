@@ -1,9 +1,11 @@
 import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { RouterModule } from '@angular/router';
 import { Contact } from '../contact/contact';
 import { Services } from '../services/services';
 import { Language, LanguageService } from '../language.service';
 import { AsciiGlobeComponent } from '../ascii-globe/ascii-globe';
+import { LatestPosts } from '../blog/latest-posts';
 
 const cvFiles: Record<Language, { href: string; download: string }> = {
   'pt-BR': { href: 'cv/curriculo-pt.pdf', download: 'curriculo-pt.pdf' },
@@ -13,7 +15,7 @@ const cvFiles: Record<Language, { href: string; download: string }> = {
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [CommonModule, Contact, Services, AsciiGlobeComponent],
+  imports: [CommonModule, RouterModule, Contact, Services, AsciiGlobeComponent, LatestPosts],
   templateUrl: './home.html',
   styleUrl: './home.css'
 })
@@ -25,7 +27,7 @@ export class Home {
     return cvFiles[this.languageService.language()];
   }
 
-  backendTech = ['C#', '.NET', 'ASP.NET Core', 'SQL Server'];
+  backendTech = ['C#', 'ASP.NET Core', 'Entity Framework', 'SQL Server', 'Azure'];
 
   experience = [
     {

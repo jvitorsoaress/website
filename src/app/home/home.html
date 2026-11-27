@@ -1,40 +1,46 @@
 <section class="home-hero">
   <div class="container-lg">
-    <section class="home-hero hero-stage" aria-labelledby="hero-title">
+    <section class="hero-stage" aria-labelledby="hero-title">
       <div class="hero-background" aria-hidden="true">
         <app-ascii-globe class="hero-globe"></app-ascii-globe>
       </div>
-      <div class="hero-layout">
-        <div class="hero-visual">
-          <div class="photo-container">
-            <img src="/profile.jpg" alt="João Vitor Soares, .NET Software Developer" class="profile-image" />
+
+      <div class="hero-content">
+        <div class="hero-author">
+          <img src="/profile.png" alt="" class="hero-avatar" width="56" height="56" />
+          <div>
+            <p class="hero-name">João Vitor Soares</p>
+            <p class="hero-role">{{ languageService.t('home.role') }} · {{ languageService.t('home.location') }}</p>
           </div>
         </div>
 
-        <div class="hero-content">
-          <p class="eyebrow">{{ languageService.t('home.eyebrow') }}</p>
-          <h1 id="hero-title">{{ languageService.t('home.greeting') }}</h1>
-          <p class="role">{{ languageService.t('home.role') }}</p>
-          <p class="lead">{{ languageService.t('home.description') }}</p>
-          <p class="supporting-copy">{{ languageService.t('home.supportingText') }}</p>
+        <h1 id="hero-title">{{ languageService.t('home.headline') }}</h1>
+        <p class="lead">{{ languageService.t('home.description') }}</p>
 
-          <div class="ctas">
-            <button class="btn btn-primary" type="button" (click)="goToContact()">
-              <span>{{ languageService.t('home.workTogether') }}</span>
-              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"></path></svg>
-            </button>
-            <a class="btn btn-outline-primary" [href]="cvFile.href" [attr.download]="cvFile.download" target="_blank" rel="noopener">
-              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6M8 13h8m-8 4h8"></path></svg>
-              <span>{{ languageService.t('home.viewCv') }}</span>
-            </a>
-          </div>
+        <div class="ctas">
+          <button class="btn btn-primary" type="button" (click)="goToContact()">
+            <span>{{ languageService.t('home.workTogether') }}</span>
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"></path></svg>
+          </button>
+          <a class="btn btn-outline-primary" routerLink="/blog">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"></path><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"></path></svg>
+            <span>{{ languageService.t('home.readBlog') }}</span>
+          </a>
+          <a class="cv-link" [href]="cvFile.href" [attr.download]="cvFile.download" target="_blank" rel="noopener">
+            {{ languageService.t('home.viewCv') }} ↗
+          </a>
+        </div>
 
-          <div class="tech-list" [attr.aria-label]="languageService.t('home.coreTechnologies')">
-            <span class="tech-item" *ngFor="let technology of backendTech">{{ technology }}</span>
-          </div>
+        <div class="hero-footer">
+          <p class="hero-status"><span class="status-dot" aria-hidden="true"></span>{{ languageService.t('home.currently') }}</p>
+          <ul class="tech-list" [attr.aria-label]="languageService.t('home.coreTechnologies')">
+            <li class="tech-item" *ngFor="let technology of backendTech">{{ technology }}</li>
+          </ul>
         </div>
       </div>
     </section>
+
+    <app-latest-posts></app-latest-posts>
 
     <section class="experience-section" aria-labelledby="experience-title">
       <div class="section-heading">

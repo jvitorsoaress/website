@@ -1,0 +1,25 @@
+<section id="writing" class="writing-section" aria-labelledby="writing-title">
+  <div class="section-heading">
+    <p class="eyebrow">{{ languageService.t('blog.latestEyebrow') }}</p>
+    <h2 id="writing-title">{{ languageService.t('blog.latestTitle') }}</h2>
+    <a class="arrow-link" routerLink="/blog">
+      <span>{{ languageService.t('blog.viewAll') }}</span>
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"></path></svg>
+    </a>
+  </div>
+
+  <ol class="writing-list">
+    @for (post of posts; track post.slug) {
+      <li>
+        <a class="writing-item" [routerLink]="['/blog', post.slug]">
+          <span class="post-meta">
+            <time [attr.datetime]="post.date">{{ date(post) }}</time>
+            <span>{{ minutes(post) }} {{ languageService.t('blog.minRead') }}</span>
+          </span>
+          <span class="writing-title">{{ content(post).title }}</span>
+          <span class="writing-excerpt">{{ content(post).excerpt }}</span>
+        </a>
+      </li>
+    }
+  </ol>
+</section>

@@ -1,0 +1,95 @@
+@if (post() && content(); as content) {
+  <article class="article" aria-labelledby="article-title">
+    <header class="article-header">
+      <a class="back-link" routerLink="/blog">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M19 12H5m6 6-6-6 6-6"></path></svg>
+        <span>{{ languageService.t('blog.backToBlog') }}</span>
+      </a>
+
+      <ul class="tag-list" [attr.aria-label]="languageService.t('blog.topics')">
+        @for (tag of post()!.tags; track tag) {
+          <li class="tag">{{ tag }}</li>
+        }
+      </ul>
+
+      <h1 id="article-title">{{ content.title }}</h1>
+      <p class="article-lede">{{ content.excerpt }}</p>
+
+      <div class="byline">
+        <img src="/profile.png" alt="" width="44" height="44" />
+        <div>
+          <span class="byline-name">João Vitor Soares</span>
+          <span class="post-meta">
+            <time [attr.datetime]="post()!.date">{{ date() }}</time>
+            <span>{{ minutes() }} {{ languageService.t('blog.minRead') }}</span>
+          </span>
+        </div>
+      </div>
+    </header>
+
+    <div class="prose">
+      @for (block of content.blocks; track $index; let i = $index) {
+        @switch (block.type) {
+          @case ('h2') { <h2>{{ block.text }}</h2> }
+          @case ('quote') { <blockquote>{{ block.text }}</blockquote> }
+          @case ('list') {
+            <ul>
+              @for (item of block.items; track $index) { <li [innerHTML]="renderInline(item)"></li> }
+            </ul>
+          }
+          @case ('code') {
+            <figure class="code-block">
+              <figcaption class="code-block-header">
+                <span>{{ block.caption ?? codeLabel(block.lang) }}</span>
+                <button type="button" (click)="copy(block.code, i)">
+                  {{ languageService.t(copiedIndex === i ? 'blog.copied' : 'blog.copy') }}
+                </button>
+              </figcaption>
+              <pre><code [innerHTML]="codeHtml(block)"></code></pre>
+            </figure>
+          }
+          @default { <p [innerHTML]="renderInline(block.text)"></p> }
+        }
+      }
+    </div>
+
+    <footer class="article-footer">
+      <div class="author-card">
+        <img src="/profile.png" alt="" width="64" height="64" />
+        <div>
+          <p class="eyebrow">{{ languageService.t('blog.writtenBy') }}</p>
+          <p class="author-name">João Vitor Soares</p>
+          <p class="author-bio">{{ languageService.t('blog.authorBio') }}</p>
+          <a class="arrow-link" routerLink="/" fragment="contact">
+            <span>{{ languageService.t('home.workTogether') }}</span>
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"></path></svg>
+          </a>
+        </div>
+      </div>
+
+      <nav class="post-nav" [attr.aria-label]="languageService.t('blog.moreArticles')">
+        @if (neighbours().older; as older) {
+          <a class="post-nav-link" [routerLink]="['/blog', older.slug]">
+            <span class="post-nav-label">← {{ languageService.t('blog.previous') }}</span>
+            <span class="post-nav-title">{{ titleOf(older.slug) }}</span>
+          </a>
+        }
+        @if (neighbours().newer; as newer) {
+          <a class="post-nav-link post-nav-next" [routerLink]="['/blog', newer.slug]">
+            <span class="post-nav-label">{{ languageService.t('blog.next') }} →</span>
+            <span class="post-nav-title">{{ titleOf(newer.slug) }}</span>
+          </a>
+        }
+      </nav>
+    </footer>
+  </article>
+} @else {
+  <section class="article not-found">
+    <p class="eyebrow">404</p>
+    <h1>{{ languageService.t('blog.notFound') }}</h1>
+    <a class="arrow-link" routerLink="/blog">
+      <span>{{ languageService.t('blog.backToBlog') }}</span>
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"></path></svg>
+    </a>
+  </section>
+}

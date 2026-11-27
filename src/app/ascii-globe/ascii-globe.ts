@@ -158,7 +158,7 @@ export class AsciiGlobeComponent implements AfterViewInit, OnDestroy {
       const perspective = camera / (camera - depth * radius);
       const frontness = depth;
 
-      context.globalAlpha = frontness < -0.12 ? 0.008 : 0.02 + Math.max(0, frontness) * 0.16;
+      context.globalAlpha = frontness < -0.12 ? 0.04 : 0.1 + Math.max(0, frontness) * 0.45;
       context.fillStyle = textColor;
       context.font = `${Math.max(7, 11 * perspective)}px ui-monospace, SFMono-Regular, Consolas, monospace`;
       context.shadowBlur = 0;
