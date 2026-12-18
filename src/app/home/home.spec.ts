@@ -24,6 +24,13 @@ describe('Home', () => {
     expect(component).toBeTruthy();
   });
 
+  it('should start the hero with its main content, without the profile presentation', () => {
+    const hero = fixture.nativeElement.querySelector('.hero-content');
+
+    expect(hero.querySelector('.hero-author')).toBeNull();
+    expect(hero.querySelector('h1')).not.toBeNull();
+  });
+
   it('should link to the English CV when English is active', () => {
     TestBed.inject(LanguageService).setLanguage('en');
     fixture.detectChanges();
