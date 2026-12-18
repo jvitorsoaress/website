@@ -31,6 +31,18 @@ describe('Home', () => {
     expect(hero.querySelector('h1')).not.toBeNull();
   });
 
+  it('should introduce the author by name in the active language', () => {
+    const languageService = TestBed.inject(LanguageService);
+    languageService.setLanguage('en');
+    fixture.detectChanges();
+    const intro = () => fixture.nativeElement.querySelector('.hero-intro').textContent;
+    expect(intro()).toContain("Hi, I'm João Vitor Soares");
+
+    languageService.setLanguage('pt-BR');
+    fixture.detectChanges();
+    expect(intro()).toContain('Olá, eu sou o João Vitor Soares');
+  });
+
   it('should link to the English CV when English is active', () => {
     TestBed.inject(LanguageService).setLanguage('en');
     fixture.detectChanges();
