@@ -54,7 +54,7 @@ describe('visitor preferences', () => {
       const themeService = TestBed.inject(ThemeService);
 
       expect(languageService.language()).toBe(language);
-      expect(languageService.t('nav.home')).toBe(language === 'en' ? 'Home' : 'Início');
+      expect(languageService.t('nav.contact')).toBe(language === 'en' ? 'Contact' : 'Contato');
       expect(themeService.theme()).toBe(theme);
       expect(document.documentElement.lang).toBe(language);
       expect(document.documentElement.getAttribute('data-theme')).toBe(theme);
@@ -70,7 +70,7 @@ describe('visitor preferences', () => {
 
     expect(localStorage.getItem('language')).toBe('pt-BR');
     expect(localStorage.getItem('theme')).toBe('dark');
-    expect(languageService.t('nav.home')).toBe('Início');
+    expect(languageService.t('nav.contact')).toBe('Contato');
     expect(document.documentElement.getAttribute('data-theme')).toBe('dark');
   });
 });

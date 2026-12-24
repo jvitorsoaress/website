@@ -1,5 +1,5 @@
 .blog-page {
-  width: min(100% - 2.5rem, 1160px);
+  width: var(--page-width);
   margin: 0 auto;
   padding: 5rem 0 6rem;
 }
@@ -9,18 +9,11 @@
   padding-bottom: 2.5rem;
 }
 
-.eyebrow {
-  margin: 0 0 0.9rem;
-  color: var(--primary);
-  font-size: 0.8rem;
-  font-weight: 500;
-}
-
 .blog-masthead h1 {
   margin: 0;
-  font-size: clamp(2.6rem, 6vw, 4.25rem);
-  line-height: 1.04;
-  letter-spacing: -0.025em;
+  font-size: clamp(2.2rem, 5vw, 3.4rem);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
 }
 
 .blog-intro {
@@ -40,29 +33,28 @@
 
 .filter-chip {
   padding: 0.35rem 0.75rem;
-  color: var(--text-body);
+  color: var(--text-muted);
   font-family: var(--font-mono);
   font-size: 0.76rem;
   background: transparent;
-  border: 1px solid var(--border-soft);
+  border: 1px solid var(--border);
   border-radius: 999px;
   cursor: pointer;
   transition: color 160ms ease, border-color 160ms ease, background-color 160ms ease;
 }
 
 .filter-chip:hover {
-  color: var(--primary);
-  border-color: var(--primary-border);
+  color: var(--text-primary);
 }
 
 .filter-chip.active {
-  color: var(--accent-ink);
-  background: var(--primary);
-  border-color: var(--primary);
+  color: var(--background);
+  background: var(--text-primary);
+  border-color: var(--text-primary);
 }
 
 .post-index {
-  border-top: 1px solid var(--border-soft);
+  border-top: 1px solid var(--border);
 }
 
 .post-row {
@@ -70,7 +62,7 @@
   grid-template-columns: minmax(150px, 0.28fr) minmax(0, 1fr);
   gap: 2rem;
   padding: 2.25rem 0;
-  border-bottom: 1px solid var(--border-soft);
+  border-bottom: 1px solid var(--border);
 }
 
 .post-row-date {
@@ -83,13 +75,14 @@
 .post-row h2 {
   max-width: 720px;
   margin: 0;
-  font-size: clamp(1.45rem, 2.6vw, 1.85rem);
-  line-height: 1.2;
+  font-size: clamp(1.25rem, 2.2vw, 1.5rem);
+  line-height: 1.3;
+  letter-spacing: -0.015em;
 }
 
 .post-row-featured h2 {
-  font-size: clamp(1.8rem, 3.6vw, 2.6rem);
-  line-height: 1.12;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  line-height: 1.2;
 }
 
 .post-row h2 a {
@@ -126,7 +119,6 @@
 
 @media (max-width: 720px) {
   .blog-page {
-    width: min(100% - 2rem, 1160px);
     padding: 3.5rem 0 4.5rem;
   }
 

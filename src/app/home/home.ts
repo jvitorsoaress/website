@@ -4,7 +4,6 @@ import { RouterModule } from '@angular/router';
 import { Contact } from '../contact/contact';
 import { Services } from '../services/services';
 import { Language, LanguageService } from '../language.service';
-import { AsciiGlobeComponent } from '../ascii-globe/ascii-globe';
 import { LatestPosts } from '../blog/latest-posts';
 
 const cvFiles: Record<Language, { href: string; download: string }> = {
@@ -15,7 +14,7 @@ const cvFiles: Record<Language, { href: string; download: string }> = {
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [CommonModule, RouterModule, Contact, Services, AsciiGlobeComponent, LatestPosts],
+  imports: [CommonModule, RouterModule, Contact, Services, LatestPosts],
   templateUrl: './home.html',
   styleUrl: './home.css'
 })

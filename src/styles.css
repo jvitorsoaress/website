@@ -1,53 +1,33 @@
-/* Fonts: editorial serif for headlines, DM Sans for UI/body, JetBrains Mono for code & metadata */
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap');
+/* Fonts: DM Sans for text, JetBrains Mono for code and metadata */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=JetBrains+Mono:wght@400;500&display=swap');
 
 /* Bootstrap */
 @import 'bootstrap/dist/css/bootstrap.min.css';
 
 /* =====================
    Design tokens
-   Brand: .NET-inspired violet on cool neutrals.
+   Neutral, near-monochrome palette with a single violet accent
+   reserved for links, focus and the primary action.
 ===================== */
 :root {
   color-scheme: light;
   --font-sans: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
   --measure: 68ch;
+  --page-width: min(100% - 2.5rem, 1080px);
 
-  --background: #F8F8FA;
-  --background-secondary: #EFEFF4;
-  --body: var(--background);
+  --background: #FAFAFA;
+  --background-secondary: #F1F1F3;
   --surface: #FFFFFF;
-  --surface-elevated: #FFFFFF;
-  --text-primary: #1B1A22;
-  --text-secondary: #5A5966;
-  --text-muted: #686775;
-  --text-muted-quiet: #9A99A6;
-  --text-menu: var(--text-primary);
-  --text-body: var(--text-secondary);
-  --words-color: var(--text-primary);
-  --border: #E2E1EA;
-  --border-soft: var(--border);
+  --text-primary: #18181B;
+  --text-secondary: #52525B;
+  --text-muted: #6B6B74;
+  --text-muted-quiet: #A1A1AA;
+  --border: #E4E4E7;
   --primary: #512BD4;
   --primary-hover: #3F1EB4;
-  --primary-dark: var(--primary-hover);
-  --primary-soft: color-mix(in srgb, var(--primary) 8%, var(--background));
-  --primary-border: color-mix(in srgb, var(--primary) 26%, var(--border));
-  --section-divider: linear-gradient(
-    90deg,
-    transparent 0%,
-    color-mix(in srgb, var(--border) 72%, transparent) 30%,
-    color-mix(in srgb, var(--border) 72%, transparent) 70%,
-    transparent 100%
-  );
-  --navbar-scroll: color-mix(in srgb, var(--background) 92%, transparent);
-  --navbar-scroll-text: var(--text-primary);
-  --navbar-scroll-shadow: 0 8px 24px rgba(27, 26, 34, 0.06);
-  --status: var(--primary);
+  --primary-soft: color-mix(in srgb, var(--primary) 7%, var(--background));
   --accent-ink: #FFFFFF;
-  --focus-ring: var(--primary);
-  --shadow-soft: 0 12px 32px rgba(27, 26, 34, 0.08);
 
   /* Code surfaces stay dark in both themes, like an IDE */
   --code-bg: #16151D;
@@ -59,55 +39,31 @@
   --code-string: #E9B97A;
   --code-number: #9FD18B;
   --code-comment: #6F6D82;
-  --inline-code-bg: color-mix(in srgb, var(--primary) 9%, var(--surface));
+  --inline-code-bg: var(--background-secondary);
 }
 
 [data-theme='dark'] {
   color-scheme: dark;
-  --background: #0E0E13;
-  --background-secondary: #15151C;
-  --body: var(--background);
-  --surface: #1B1B23;
-  --surface-elevated: #22222C;
-  --text-primary: #ECEBF2;
-  --text-secondary: #ADACBA;
-  --text-muted: #8C8B9C;
-  --text-muted-quiet: #6E6D7E;
-  --text-menu: var(--text-primary);
-  --text-body: var(--text-secondary);
-  --words-color: var(--text-primary);
-  --border: #2C2B37;
-  --border-soft: var(--border);
+  --background: #0F0F11;
+  --background-secondary: #18181B;
+  --surface: #18181B;
+  --text-primary: #EDEDF0;
+  --text-secondary: #A8A8B3;
+  --text-muted: #8B8B96;
+  --text-muted-quiet: #5F5F69;
+  --border: #27272A;
   --primary: #A28EFF;
   --primary-hover: #BDAEFF;
-  --primary-dark: var(--primary-hover);
-  --primary-soft: color-mix(in srgb, var(--primary) 11%, var(--surface));
-  --primary-border: color-mix(in srgb, var(--primary) 34%, var(--border));
-  --section-divider: linear-gradient(
-    90deg,
-    transparent 0%,
-    color-mix(in srgb, var(--border) 76%, transparent) 30%,
-    color-mix(in srgb, var(--border) 76%, transparent) 70%,
-    transparent 100%
-  );
-  --navbar-scroll: color-mix(in srgb, var(--background) 92%, transparent);
-  --navbar-scroll-text: var(--text-primary);
-  --navbar-scroll-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
-  --status: var(--primary);
-  --accent-ink: #0E0E13;
-  --focus-ring: var(--primary-hover);
-  --shadow-soft: 0 12px 32px rgba(0, 0, 0, 0.24);
-  --code-bg: #121118;
-  --code-border: #26252F;
-  --inline-code-bg: color-mix(in srgb, var(--primary) 12%, var(--surface));
-}
-
-* {
-  scroll-behavior: smooth;
+  --primary-soft: color-mix(in srgb, var(--primary) 10%, var(--background));
+  --accent-ink: #0F0F11;
+  --code-bg: #131316;
+  --code-border: #27272A;
 }
 
 html {
-  background: var(--body);
+  background: var(--background);
+  scroll-behavior: smooth;
+  scroll-padding-top: 4.5rem;
 }
 
 app-root {
@@ -115,25 +71,18 @@ app-root {
 }
 
 body {
-  background-color: var(--body);
+  background-color: var(--background);
   font-family: var(--font-sans);
-  color: var(--text-body);
+  color: var(--text-secondary);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   transition: background-color 200ms ease, color 200ms ease;
 }
 
 h1, h2, h3, h4, h5 {
-  color: var(--words-color);
+  color: var(--text-primary);
   font-weight: 600;
-}
-
-/* Display headlines use the editorial serif */
-h1,
-h2 {
-  font-family: var(--font-serif);
-  font-weight: 600;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.02em;
 }
 
 ::selection {
@@ -149,23 +98,6 @@ samp {
   font-variant-ligatures: none;
 }
 
-/* =====================
-   Eyebrow: section labels styled as code comments
-===================== */
-.eyebrow {
-  margin: 0 0 0.85rem;
-  color: var(--primary);
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-  font-weight: 500;
-  letter-spacing: 0.02em;
-}
-
-.eyebrow::before {
-  content: '// ';
-  opacity: 0.6;
-}
-
 p {
   line-height: 1.7;
   font-size: 1rem;
@@ -178,7 +110,7 @@ a {
 
 a:focus-visible,
 button:focus-visible {
-  outline: 2px solid var(--focus-ring);
+  outline: 2px solid var(--primary);
   outline-offset: 4px;
 }
 
@@ -187,60 +119,81 @@ li {
 }
 
 /* =====================
-   Layout Helpers
+   Section layout: label column + content column, separated by a hairline
 ===================== */
-.full-height {
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  flex-direction: column;
-  justify-content: center;
-  padding: 80px 20px;
+.section {
+  display: grid;
+  grid-template-columns: minmax(200px, 0.6fr) minmax(0, 1.4fr);
+  gap: 3rem;
+  width: var(--page-width);
+  margin: 0 auto;
+  padding: 4.5rem 0;
+  border-top: 1px solid var(--border);
 }
 
-/* =====================
-   Section Label (custom)
-===================== */
-.section-label {
-  text-transform: uppercase;
-  letter-spacing: 2px;
+.section-heading h2 {
+  max-width: 360px;
+  margin: 0;
+  font-size: clamp(1.4rem, 2.6vw, 1.85rem);
+  line-height: 1.2;
+}
+
+.section-intro {
+  max-width: 320px;
+  margin: 1rem 0 0;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+@media (max-width: 820px) {
+  .section {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+  }
+}
+
+/* Small mono label above headings */
+.eyebrow {
+  margin: 0 0 0.75rem;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
   font-size: 0.75rem;
+  letter-spacing: 0.02em;
+}
+
+/* Hero intro keeps the code-comment look */
+.hero-intro {
   color: var(--primary);
-  display: block;
-  margin-bottom: 8px;
+  font-size: 0.8rem;
+}
+
+.hero-intro::before {
+  content: '// ';
+  opacity: 0.6;
 }
 
 /* =====================
    Buttons
 ===================== */
 .btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.65rem 1.1rem;
+  color: var(--accent-ink);
+  background-color: var(--text-primary);
+  border: 0;
+  border-radius: 6px;
+  font-weight: 500;
+  transition: background-color 160ms ease;
+}
+
+.btn-primary:hover,
+.btn-primary:focus-visible,
+.btn-primary:active {
   color: var(--accent-ink);
   background-color: var(--primary);
-  border: none;
-  font-weight: 600;
-  padding: 10px 24px;
-  border-radius: 5px;
-  transition: background-color 160ms ease, transform 160ms ease;
-}
-
-.btn-primary:hover {
-  color: var(--accent-ink);
-  background-color: var(--primary-hover);
-}
-
-.btn-secondary {
-  color: var(--text-menu);
-  background-color: transparent;
-  border: 1px solid var(--border-soft);
-  font-weight: 500;
-  padding: 10px 24px;
-  border-radius: 5px;
-  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
-}
-
-.btn-secondary:hover {
-  background-color: var(--background-secondary);
-  border-color: var(--border);
 }
 
 .experience-toggle {
@@ -249,18 +202,18 @@ li {
   gap: 0.45rem;
   margin: 1.25rem 0 0 1.95rem;
   padding: 0.35rem 0;
-  color: var(--primary-dark);
+  color: var(--text-secondary);
   background: transparent;
   border: 0;
   font: inherit;
   font-size: 0.88rem;
-  font-weight: 700;
+  font-weight: 500;
   cursor: pointer;
   transition: color 160ms ease;
 }
 
 .experience-toggle:hover {
-  color: var(--primary);
+  color: var(--text-primary);
 }
 
 .experience-toggle svg {
@@ -278,75 +231,6 @@ li {
   transform: rotate(180deg);
 }
 
-[data-theme='dark'] .experience-toggle {
-  color: var(--primary-hover);
-}
-
-/* =====================
-   Hero / About Image
-===================== */
-#profile {
-  max-width: 320px;
-  width: 100%;
-  border-radius: 50%;
-  box-shadow: var(--shadow-soft);
-}
-
-/* =====================
-   Tech Stack Icons
-===================== */
-.tech-stack-icon {
-  width: 42px;
-  height: 42px;
-  margin: 10px;
-  transition: transform 0.2s ease, filter 0.2s ease;
-}
-
-.tech-stack-icon:hover {
-  transform: translateY(-4px);
-  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.12));
-}
-
-/* =====================
-   Contact Form
-===================== */
-.custom-contact-form {
-  max-width: 520px;
-  margin: 0 auto;
-}
-
-.form-label {
-  font-size: 0.85rem;
-  color: var(--text-body);
-}
-
-.form-control,
-.form-select {
-  background-color: var(--surface);
-  border: 1px solid var(--border);
-  color: var(--text-body);
-}
-
-.form-control::placeholder {
-  color: var(--text-muted);
-}
-
-.form-control:focus,
-.form-select:focus {
-  background-color: var(--surface);
-  border-color: var(--primary);
-  box-shadow: 0 0 0 0.2rem color-mix(in srgb, var(--primary) 18%, transparent);
-  color: var(--text-body);
-}
-
-.form-control:disabled,
-.form-select:disabled {
-  background-color: var(--background-secondary);
-}
-
-/* =====================
-   Small Text Helpers
-===================== */
 .text-muted {
   color: var(--text-muted) !important;
 }
@@ -364,14 +248,9 @@ li {
 
 .tag {
   display: inline-block;
-  padding: 0.18rem 0.5rem;
-  color: var(--primary);
+  color: var(--text-muted);
   font-family: var(--font-mono);
   font-size: 0.72rem;
-  font-weight: 500;
-  background: var(--primary-soft);
-  border: 1px solid var(--primary-border);
-  border-radius: 999px;
 }
 
 .tag::before {
@@ -399,8 +278,8 @@ li {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  color: var(--primary);
-  font-weight: 600;
+  color: var(--text-primary);
+  font-weight: 500;
   font-size: 0.92rem;
 }
 
@@ -416,7 +295,7 @@ li {
 }
 
 .arrow-link:hover {
-  color: var(--primary-hover);
+  color: var(--primary);
 }
 
 .arrow-link:hover svg {
@@ -445,8 +324,8 @@ li {
 
 .prose h2 {
   margin: 2.75rem 0 0;
-  color: var(--words-color);
-  font-size: 1.65rem;
+  color: var(--text-primary);
+  font-size: 1.5rem;
   line-height: 1.2;
 }
 
@@ -473,21 +352,19 @@ li {
 }
 
 .prose li::before {
-  content: '›';
+  content: '–';
   position: absolute;
   left: -1.1rem;
-  color: var(--primary);
-  font-weight: 700;
+  color: var(--text-muted-quiet);
 }
 
 .prose blockquote {
   margin: 2rem 0 0;
   padding: 0.25rem 0 0.25rem 1.25rem;
   color: var(--text-primary);
-  font-family: var(--font-serif);
-  font-size: 1.3rem;
-  line-height: 1.5;
-  border-left: 3px solid var(--primary);
+  font-size: 1.2rem;
+  line-height: 1.55;
+  border-left: 2px solid var(--border);
 }
 
 .prose :not(pre) > code {
@@ -495,7 +372,6 @@ li {
   color: var(--text-primary);
   font-size: 0.86em;
   background: var(--inline-code-bg);
-  border: 1px solid var(--border-soft);
   border-radius: 4px;
 }
 
@@ -561,8 +437,4 @@ li {
     transition-duration: 0.01ms !important;
   }
 
-  .experience-toggle,
-  .experience-toggle svg {
-    transition: none;
-  }
 }

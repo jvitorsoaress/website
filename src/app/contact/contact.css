@@ -1,123 +1,30 @@
 .contact-section {
-  width: min(100% - 2.5rem, 1160px);
-  margin: 0 auto;
-  padding: 5rem 0 6rem;
-  background: var(--section-divider) top / 100% 1px no-repeat;
+  padding-bottom: 6rem;
 }
 
-.contact-content {
-  max-width: 620px;
-}
-
-.contact-content h2 {
-  margin: 0;
-  color: var(--text-menu);
-  font-size: clamp(2rem, 4vw, 3rem);
-  line-height: 1.05;
-}
-
-.contact-content > p:not(.eyebrow) {
-  margin: 1rem 0 1.25rem;
+.contact-content > p {
+  max-width: 520px;
+  margin: 0 0 1.25rem;
   color: var(--text-muted);
-  line-height: 1.6;
 }
 
 .contact-email {
-  display: inline-flex;
-  max-width: 100%;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.55rem 0.75rem;
-  color: var(--text-menu);
-  font-size: 0.95rem;
-  font-weight: 400;
-  background: var(--surface);
-  border: 1px solid var(--border-soft);
-  border-radius: 6px;
+  color: var(--text-primary);
+  font-size: clamp(1.15rem, 2.4vw, 1.5rem);
+  font-weight: 500;
+  letter-spacing: -0.01em;
   overflow-wrap: anywhere;
-  transition: color 160ms ease, border-color 160ms ease, background-color 160ms ease;
-}
-
-.contact-email svg {
-  flex: 0 0 auto;
-  width: 1rem;
-  height: 1rem;
-  color: var(--primary);
-  fill: none;
-  stroke: currentColor;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-width: 1.7;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
+  transition: color 160ms ease;
 }
 
 .contact-email:hover {
-  color: var(--primary-hover);
-  background: var(--surface-elevated);
-  border-color: var(--primary-border);
+  color: var(--primary);
 }
 
-.contact-email:hover svg {
-  color: var(--primary-hover);
-}
-
-.contact-email:focus-visible {
-  outline: 2px solid var(--primary);
-  outline-offset: 3px;
-}
-
-.contact-social-links {
+.contact-links {
   display: flex;
-  gap: 0.75rem;
-  margin: 1rem 0 0;
+  gap: 1.5rem;
+  margin: 1.75rem 0 0;
   padding: 0;
-  list-style: none;
-}
-
-.social-link {
-  display: grid;
-  width: 2.5rem;
-  height: 2.5rem;
-  place-items: center;
-  border: 1px solid var(--border-soft);
-  border-radius: 50%;
-  transition: border-color 160ms ease, background-color 160ms ease;
-}
-
-.social-link svg {
-  width: 1.05rem;
-  height: 1.05rem;
-}
-
-.social-link svg path {
-  fill: var(--text-muted);
-  transition: fill 160ms ease;
-}
-
-.social-link:hover {
-  border-color: var(--primary-border);
-  background: var(--primary-soft);
-}
-
-.social-link:hover svg path {
-  fill: var(--primary);
-}
-
-.social-link:focus-visible {
-  outline: 2px solid var(--primary);
-  outline-offset: 3px;
-}
-
-@media (max-width: 560px) {
-  .contact-section {
-    width: min(100% - 2rem, 1160px);
-    padding: 4rem 0 5rem;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .contact-email,
-  .social-link,
-  .social-link svg path {
-    transition: none;
-  }
 }

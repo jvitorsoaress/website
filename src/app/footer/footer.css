@@ -1,26 +1,15 @@
 footer {
   color: var(--text-muted);
-  background: var(--section-divider) top / 100% 1px no-repeat;
+  font-size: 0.85rem;
+  border-top: 1px solid var(--border);
 }
 
 .footer-content {
-  width: min(100% - 2.5rem, 1160px);
+  width: var(--page-width);
   margin: 0 auto;
-  padding: 0;
-}
-
-.footer-legal {
-  max-width: 100%;
   overflow-wrap: break-word;
 }
 
 .footer-tax-id {
-  color: var(--text-muted);
-  font-size: 0.88em;
-}
-
-@media (max-width: 560px) {
-  .footer-content {
-    width: min(100% - 2rem, 1160px);
-  }
+  color: var(--text-muted-quiet);
 }

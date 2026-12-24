@@ -25,7 +25,7 @@ describe('Home', () => {
   });
 
   it('should start the hero with its main content, without the profile presentation', () => {
-    const hero = fixture.nativeElement.querySelector('.hero-content');
+    const hero = fixture.nativeElement.querySelector('.hero');
 
     expect(hero.querySelector('.hero-author')).toBeNull();
     expect(hero.querySelector('h1')).not.toBeNull();

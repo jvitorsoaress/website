@@ -1,5 +1,5 @@
 <header class="site-header">
-  <nav class="navbar" [class.scrolled]="isScrolled" [attr.aria-label]="languageService.t('nav.mainNavigation')">
+  <nav class="navbar" [attr.aria-label]="languageService.t('nav.mainNavigation')">
     <div class="nav-shell">
       <button class="navbar-toggler" type="button" (click)="toggle()"
               [attr.aria-expanded]="isExpanded" aria-controls="main-menu" [attr.aria-label]="languageService.t('nav.toggleMenu')">
@@ -12,45 +12,42 @@
             <a class="nav-link" routerLink="/" routerLinkActive="link-active" [routerLinkActiveOptions]="{ exact: true }" (click)="collapse()">{{ languageService.t('nav.home') }}</a>
           </li>
           <li class="nav-item">
-            <a class="nav-link" routerLink="/projects" routerLinkActive="link-active" (click)="collapse()">{{ languageService.t('nav.projects') }}</a>
-          </li>
-          <li class="nav-item">
             <a class="nav-link" routerLink="/blog" routerLinkActive="link-active" (click)="collapse()">{{ languageService.t('nav.blog') }}</a>
           </li>
           <li class="nav-item">
-            <a class="nav-link" routerLink="/" fragment="services" (click)="collapse()">{{ languageService.t('nav.services') }}</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" routerLink="/contact" routerLinkActive="link-active" (click)="collapse()">{{ languageService.t('nav.contact') }}</a>
+            <a class="nav-link" routerLink="/" fragment="contact" (click)="collapse()">{{ languageService.t('nav.contact') }}</a>
           </li>
         </ul>
       </div>
 
-            <div class="language-switcher" role="group" [attr.aria-label]="languageService.t('nav.languageSelector')">
-        <button type="button" [class.active]="languageService.language() === 'pt-BR'"
-          [attr.aria-label]="languageService.t('nav.switchToPortuguese')"
-          [attr.aria-current]="languageService.language() === 'pt-BR' ? 'true' : null"
-          (click)="setLanguage('pt-BR')">PT</button>
-        <span aria-hidden="true">|</span>
-        <button type="button" [class.active]="languageService.language() === 'en'"
-          [attr.aria-label]="languageService.t('nav.switchToEnglish')"
-          [attr.aria-current]="languageService.language() === 'en' ? 'true' : null"
-          (click)="setLanguage('en')">EN</button>
-            </div>
+      <div class="nav-controls">
+        <div class="language-switcher" role="group" [attr.aria-label]="languageService.t('nav.languageSelector')">
+          <button type="button" [class.active]="languageService.language() === 'pt-BR'"
+            [attr.aria-label]="languageService.t('nav.switchToPortuguese')"
+            [attr.aria-current]="languageService.language() === 'pt-BR' ? 'true' : null"
+            (click)="setLanguage('pt-BR')">PT</button>
+          <span aria-hidden="true">/</span>
+          <button type="button" [class.active]="languageService.language() === 'en'"
+            [attr.aria-label]="languageService.t('nav.switchToEnglish')"
+            [attr.aria-current]="languageService.language() === 'en' ? 'true' : null"
+            (click)="setLanguage('en')">EN</button>
+        </div>
 
-      <button class="theme-toggle" type="button" (click)="themeService.toggle()"
-              [attr.aria-label]="themeService.isDark() ? languageService.t('theme.switchToLight') : languageService.t('theme.switchToDark')"
-              [attr.title]="themeService.isDark() ? languageService.t('theme.switchToLight') : languageService.t('theme.switchToDark')">
-        <svg *ngIf="themeService.isDark(); else darkThemeIcon" aria-hidden="true" viewBox="0 0 24 24">
-          <circle cx="12" cy="12" r="4"></circle>
-          <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path>
-        </svg>
-        <ng-template #darkThemeIcon>
-          <svg aria-hidden="true" viewBox="0 0 24 24">
-            <path d="M20.5 15.5A8.5 8.5 0 0 1 8.5 3.5 8.5 8.5 0 1 0 20.5 15.5Z"></path>
-          </svg>
-        </ng-template>
-      </button>
+        <button class="theme-toggle" type="button" (click)="themeService.toggle()"
+                [attr.aria-label]="themeService.isDark() ? languageService.t('theme.switchToLight') : languageService.t('theme.switchToDark')"
+                [attr.title]="themeService.isDark() ? languageService.t('theme.switchToLight') : languageService.t('theme.switchToDark')">
+          @if (themeService.isDark()) {
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path>
+            </svg>
+          } @else {
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M20.5 15.5A8.5 8.5 0 0 1 8.5 3.5 8.5 8.5 0 1 0 20.5 15.5Z"></path>
+            </svg>
+          }
+        </button>
+      </div>
     </div>
   </nav>
 </header>
